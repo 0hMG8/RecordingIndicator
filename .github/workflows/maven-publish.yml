@@ -39,7 +39,7 @@ jobs:
         with:
           path: target/RecordingIndicator-*.jar
           archive: false
-          retention-days: 30
+          retention-days: 90
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
