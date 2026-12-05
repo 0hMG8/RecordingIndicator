@@ -22,6 +22,9 @@ jobs:
           distribution: temurin
           cache: maven
 
+      - name: Clean previous builds
+        run: rm -rf target/
+
       - name: Build with Maven
         run: mvn -B clean package
 
@@ -29,3 +32,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: target/*.jar
+          overwrite_files: true
