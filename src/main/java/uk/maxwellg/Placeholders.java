@@ -1,13 +1,18 @@
 package uk.maxwellg;
 
 import org.bukkit.ChatColor;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.File;
+
 public class Placeholders extends PlaceholderExpansion {
 
-    private Main plugin;
+    private final Main plugin;
 
     public Placeholders(Main plugin) {
         this.plugin = plugin;
@@ -41,10 +46,13 @@ public class Placeholders extends PlaceholderExpansion {
         if (player == null) {
             return "";
         }
-    
+
         if (identifier.equalsIgnoreCase("indicator")) {
-            String recording = plugin.getConfig().getString("recording." + player.getUniqueId());
-    
+            File file = new File(plugin.getDataFolder(), "players.yml");
+            FileConfiguration players = YamlConfiguration.loadConfiguration(file);
+
+            String recording = players.getString("recording." + player.getUniqueId());
+
             if (recording == null || recording.equalsIgnoreCase("off")) {
                 return "";
             } else if (recording.equalsIgnoreCase("live")) {
@@ -55,8 +63,7 @@ public class Placeholders extends PlaceholderExpansion {
                         plugin.getConfig().getString("prefix.recording", ""));
             }
         }
-    
+
         return "";
     }
-
 }
