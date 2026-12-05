@@ -31,10 +31,10 @@ public class LiveCommand implements CommandExecutor {
             String stat = args[0];
             if (stat.equalsIgnoreCase("on")) {
                 Indicator.Apply(plugin, player, "live");
-                sender.sendMessage("You are now live.");
+                sender.sendMessage("§5§lLIVE§r§7»§a You are now live.");
             } else if (stat.equalsIgnoreCase("off")) {
                 Indicator.Apply(plugin, player, stat);
-                sender.sendMessage("You are no longer live.");
+                sender.sendMessage("§5§lLIVE§r§7»§c You are no longer live.");
             } else {
                  sender.sendMessage(ChatColor.RED + "Usage: /" + label + " <on or off>");
             }
