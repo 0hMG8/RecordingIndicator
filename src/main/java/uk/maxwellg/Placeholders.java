@@ -36,22 +36,26 @@ public class Placeholders extends PlaceholderExpansion {
         return "1.0";
     }
 
+    @Override
     public String onPlaceholderRequest(Player player, @NotNull String identifier) {
         if (player == null) {
             return "";
-        } else {
-            if (identifier.equalsIgnoreCase("indicator")) {
-                String recording = Main.getInstance().getConfig().getString("recording." + player.getUniqueId());
-
-                if (recording == null || recording.equalsIgnoreCase("off")) {
-                    return "";
-                } else if (recording.equalsIgnoreCase("live")){
-                    return "§5§l♦ §fʟɪᴠᴇ§r ";
-                } else if (recording.equalsIgnoreCase("recording")) {
-                    return "§4§l♦ §fʀᴇᴄ§r ";
-                }
+        }
+    
+        if (identifier.equalsIgnoreCase("indicator")) {
+            String recording = plugin.getConfig().getString("recording." + player.getUniqueId());
+    
+            if (recording == null || recording.equalsIgnoreCase("off")) {
+                return "";
+            } else if (recording.equalsIgnoreCase("live")) {
+                return ChatColor.translateAlternateColorCodes('&',
+                        plugin.getConfig().getString("prefix.live", ""));
+            } else if (recording.equalsIgnoreCase("recording")) {
+                return ChatColor.translateAlternateColorCodes('&',
+                        plugin.getConfig().getString("prefix.recording", ""));
             }
         }
+    
         return "";
     }
 
