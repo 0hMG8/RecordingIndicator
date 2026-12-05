@@ -3,6 +3,9 @@ package uk.maxwellg.utils;
 import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
+import java.io.File;
+import java.io.IOException;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
@@ -24,13 +27,15 @@ public class Indicator {
     }
 
     private static void SetRec(Plugin plugin, OfflinePlayer player, String rec) {
-        FileConfiguration config = plugin.getConfig();
+        File file = new File(plugin.getDataFolder(), "players.yml");
+        FileConfiguration config = YamlConfiguration.loadConfiguration(file);
         config.set("recording." + player.getUniqueId(), rec);
         plugin.saveConfig();
     }
 
     private static void DelRec(Plugin plugin, OfflinePlayer player) {
-        FileConfiguration config = plugin.getConfig();
+        File file = new File(plugin.getDataFolder(), "players.yml");
+        FileConfiguration config = YamlConfiguration.loadConfiguration(file);
         config.set("recording." + player.getUniqueId(), "");
         plugin.saveConfig();
     }
