@@ -31,10 +31,10 @@ public class RecordingCommand implements CommandExecutor {
                 String stat = args[0];
                 if (stat.equalsIgnoreCase("on")) {
                     Indicator.Apply(plugin, player, "recording");
-                    sender.sendMessage("You are now recording.");
+                    sender.sendMessage("§4§lREC§r§7»§c You are now recording.");
                 } else if (stat.equalsIgnoreCase("off")) {
                     Indicator.Apply(plugin, player, stat);
-                    sender.sendMessage("You are no longer recording.");
+                    sender.sendMessage("§4§lREC§r§7»§c You are no longer recording.");
                 } else {
                     sender.sendMessage(ChatColor.RED + "Usage: /" + label + " <on or off>");
                 }
