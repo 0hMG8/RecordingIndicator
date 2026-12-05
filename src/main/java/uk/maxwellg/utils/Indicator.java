@@ -1,46 +1,47 @@
 package uk.maxwellg.utils;
 
-import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-import java.io.File;
-import java.io.IOException;
-import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
-import java.util.Locale;
+import java.io.File;
+import java.io.IOException;
 
 public class Indicator {
-    private final Plugin plugin;
-
-    public Indicator(Plugin plugin) {
-        this.plugin = plugin;
-    }
 
     public static void Apply(Plugin plugin, OfflinePlayer player, String rec) {
-        if (!rec.equalsIgnoreCase("off")) {
-            SetRec(plugin, player, rec);
-        } else {
+        if (rec.equalsIgnoreCase("off")) {
             DelRec(plugin, player);
+        } else {
+            SetRec(plugin, player, rec);
         }
     }
 
     private static void SetRec(Plugin plugin, OfflinePlayer player, String rec) {
         File file = new File(plugin.getDataFolder(), "players.yml");
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+
         config.set("recording." + player.getUniqueId(), rec);
-        plugin.saveConfig();
+        save(file, config);
     }
 
     private static void DelRec(Plugin plugin, OfflinePlayer player) {
         File file = new File(plugin.getDataFolder(), "players.yml");
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-        config.set("recording." + player.getUniqueId(), "");
-        plugin.saveConfig();
+
+        config.set("recording." + player.getUniqueId(), null);
+        save(file, config);
     }
 
-    public static String[] TabCompletes = {"on", "off"};
+    private static void save(File file, FileConfiguration config) {
+        try {
+            config.save(file);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static final String[] TabCompletes = {"on", "off"};
 
 }
-
