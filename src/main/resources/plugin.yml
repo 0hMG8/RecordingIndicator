@@ -1,0 +1,12 @@
+name: RecordingIndicator
+author: Max__G
+version: '1.0-SNAPSHOT'
+main: uk.maxwellg.Main
+api-version: '1.20'
+commands:
+  live:
+    description: Set yourself as live
+  recording:
+    description: Set yourself as recording
+    aliases:
+      - rec
