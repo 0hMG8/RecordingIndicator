@@ -64,7 +64,7 @@ public class RecordingCommand implements CommandExecutor, TabCompleter {
 
         Indicator.Apply(plugin, player, enable ? "recording" : "off");
 
-        String messagePath = enable ? "lang.rec.on" : "lang.rec.off";
+        String messagePath = enable ? "msg.rec-on" : "msg.rec-off";
         String message = plugin.getConfig().getString(messagePath);
 
         if (message != null && !message.isEmpty()) {

@@ -64,7 +64,7 @@ public class LiveCommand implements CommandExecutor, TabCompleter {
 
         Indicator.Apply(plugin, player, enable ? "live" : "off");
 
-        String messagePath = enable ? "lang.live.on" : "lang.live.off";
+        String messagePath = enable ? "msg.live-on" : "msg.live-off";
         String message = plugin.getConfig().getString(messagePath);
 
         if (message != null && !message.isEmpty()) {
