@@ -22,17 +22,26 @@ public class RiCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-            if (args[0].equalsIgnoreCase("reload")) {
-                if (!sender.hasPermission("recordingindicator.reload")) {
-                    sender.sendMessage(ChatColor.RED + "You don't have permission to do this.");
-                    return true;
-                }
 
-                plugin.reloadPlugin();
-                sender.sendMessage(ChatColor.GREEN + "RecordingIndicator configuration reloaded.");
+        if (args.length == 0) {
+            sender.sendMessage(ChatColor.RED + "Usage: /" + label + " <reload>");
+            return true;
+        }
+
+        if (args[0].equalsIgnoreCase("reload")) {
+            if (!sender.hasPermission("recordingindicator.reload")) {
+                sender.sendMessage(ChatColor.RED + "You don't have permission to do this.");
                 return true;
             }
+
+            plugin.reloadPlugin();
+            sender.sendMessage(ChatColor.GREEN + "RecordingIndicator configuration reloaded.");
+            return true;
         }
+
+        sender.sendMessage(ChatColor.RED + "Unknown subcommand. Use /" + label + " reload.");
+        return true;
+    }
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
