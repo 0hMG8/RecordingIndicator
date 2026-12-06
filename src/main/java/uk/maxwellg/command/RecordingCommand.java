@@ -64,9 +64,14 @@ public class RecordingCommand implements CommandExecutor, TabCompleter {
 
         Indicator.Apply(plugin, player, enable ? "recording" : "off");
 
-        String message = enable ? "lang.rec.on" : "lang.rec.off";
+        String messagePath = enable ? "lang.rec.on" : "lang.rec.off";
+        String message = plugin.getConfig().getString(messagePath);
 
-        sender.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString(message, "")));
+        if (message != null && !message.isEmpty()) {
+            sender.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
+        } else {
+            plugin.getLogger().warning("Missing configuration message: " + messagePath);
+        }
 
         return true;
     }

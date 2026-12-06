@@ -64,9 +64,14 @@ public class LiveCommand implements CommandExecutor, TabCompleter {
 
         Indicator.Apply(plugin, player, enable ? "live" : "off");
 
-        String message = enable ? "lang.live.on" : "lang.live.off";
+        String messagePath = enable ? "lang.live.on" : "lang.live.off";
+        String message = plugin.getConfig().getString(messagePath);
 
-        sender.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString(message, "")));
+        if (message != null && !message.isEmpty()) {
+            sender.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
+        } else {
+            plugin.getLogger().warning("Missing configuration message: " + messagePath);
+        }
 
         return true;
     }
