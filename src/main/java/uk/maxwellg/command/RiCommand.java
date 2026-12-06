@@ -8,6 +8,8 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import uk.maxwellg.utils.Indicator;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class RiCommand implements CommandExecutor, TabCompleter {
