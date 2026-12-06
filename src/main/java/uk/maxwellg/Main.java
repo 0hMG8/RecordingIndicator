@@ -21,12 +21,21 @@ public final class Main extends JavaPlugin {
         saveDefaultConfig();
 
         // Commands
-        getCommand("live").setExecutor(new LiveCommand(this));
-        getCommand("live").setTabCompleter(new TabCompletes());
-        getCommand("recording").setExecutor(new RecordingCommand(this));
-        getCommand("recording").setTabCompleter(new TabCompletes());
+
+        LiveCommand LiveCMD = new LiveCommand(this);
+        getCommand("live").setExecutor(LiveCMD);
+        getCommand("live").setTabCompleter(LiveCMD);
+
+        RecordingCommand RecCMD = new RecordingCommand(this);
+        getCommand("recording").setExecutor(RecCMD);
+        getCommand("recording").setTabCompleter(RecCMD);
 
         new Placeholders(this).register();
+    }
+
+
+    public void reloadPlugin() {
+        reloadConfig();
     }
 
     @Override

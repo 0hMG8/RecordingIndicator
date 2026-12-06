@@ -17,28 +17,63 @@ public class RecordingCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-            if (!(sender instanceof Player)) {
-                sender.sendMessage(ChatColor.RED + "You must be a player to execute this command.");
-                return true;
-            } else {
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(ChatColor.RED + "You must be a player to execute this command.");
+            return true;
+        }
 
-                if (args.length < 1) {
-                    sender.sendMessage(ChatColor.RED + "Usage: /" + label + " <on or off>");
-                    return true;
-                }
+        Player player = (Player) sender;
 
-                Player player = (Player) sender;
-                String stat = args[0];
-                if (stat.equalsIgnoreCase("on")) {
-                    Indicator.Apply(plugin, player, "recording");
-                    sender.sendMessage("§4§lREC§r §7»§a You are now recording.");
-                } else if (stat.equalsIgnoreCase("off")) {
-                    Indicator.Apply(plugin, player, stat);
-                    sender.sendMessage("§4§lREC§r §7»§c You are no longer recording.");
-                } else {
-                    sender.sendMessage(ChatColor.RED + "Usage: /" + label + " <on or off>");
+        File file = new File(plugin.getDataFolder(), "players.yml");
+        FileConfiguration players = YamlConfiguration.loadConfiguration(file);
+
+        String recording = players.getString("recording." + player.getUniqueId());
+
+        boolean currentRec = recording != null && recording.equalsIgnoreCase("recording");
+
+        if (args.length > 1) {
+            sender.sendMessage(ChatColor.RED + "Usage: /" + label + " [on/off]");
+            return true;
+        }
+
+        boolean enable;
+
+        if (args.length == 0) {
+            enable = !currentRec;
+        } else if (args[0].equalsIgnoreCase("on")) {
+            enable = true;
+        } else if (args[0].equalsIgnoreCase("off")) {
+            enable = false;
+        } else {
+            sender.sendMessage(ChatColor.RED + "Usage: /" + label + " [on/off]");
+            return true;
+        }
+
+        if (enable == currentRec) {
+            return true;
+        }
+
+        Indicator.Apply(plugin, player, enable ? "recording" : "off");
+
+        String message = enable ? "lang.rec.on" : "lang.rec.off";
+
+        sender.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString(message, "")));
+
+        return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        List<String> completions = new ArrayList<>();
+
+        if (args.length == 1) {
+            for (String option : new String[]{"on", "off"}) {
+                if (option.startsWith(args[0].toLowerCase())) {
+                    completions.add(option);
                 }
             }
-        return true;
+        }
+
+        return completions;
     }
 }

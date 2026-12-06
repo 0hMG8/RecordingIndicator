@@ -1,3 +1,11 @@
 prefix:
   live: "&5&l♦ &fʟɪᴠᴇ&r "
   recording: "&4&l♦ &fʀᴇᴄ&r "
+
+lang:
+  live:
+    on: "&5&lLIVE&r &7»&a You are now live."
+    off: "&5&lLIVE&r &7»&c You are no longer live."
+  rec:
+    on: "&4&lREC&r &7»&a You are now recording."
+    off: "&4&lREC&r &7»&c You are no longer recording."

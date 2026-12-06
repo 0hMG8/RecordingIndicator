@@ -10,3 +10,7 @@ commands:
     description: Set yourself as recording
     aliases:
       - rec
+  recordingindicator:
+    aliases: [ri]
+    description: RecordingIndicator command
+    permission: recordingindicator.reload
