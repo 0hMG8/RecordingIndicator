@@ -11,6 +11,7 @@ import static me.clip.placeholderapi.PlaceholderAPI.registerPlaceholderHook;
 
 public final class Main extends JavaPlugin {
     private static Main instance;
+    private PermissionManager permissionManager;
 
     @Override
     public void onEnable() {
@@ -19,6 +20,11 @@ public final class Main extends JavaPlugin {
         super.onEnable();
 
         saveDefaultConfig();
+
+        permissionManager = new PermissionManager(this);
+        getServer().getPluginManager().registerEvents(permissionManager, this);
+
+        permissionManager.refreshAll();
 
         // Commands
 
@@ -41,6 +47,10 @@ public final class Main extends JavaPlugin {
     @Override
     public void onDisable() {
         saveConfig();
+    }
+
+    public PermissionManager getPermissionManager() {
+        return permissionManager;
     }
 
     public static Main getInstance() {

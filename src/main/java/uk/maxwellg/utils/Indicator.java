@@ -4,6 +4,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
+import uk.maxwellg.Main;
 
 import java.io.File;
 import java.io.IOException;
@@ -34,6 +35,8 @@ public class Indicator {
         } else {
             SetRec(plugin, player, rec);
         }
+
+        Main.getInstance().getPermissionManager().update(player, rec);
     }
 
     private static void SetRec(Plugin plugin, OfflinePlayer player, String rec) {

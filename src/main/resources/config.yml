@@ -7,3 +7,14 @@ msg:
   live-off: "&5&lLIVE&r &7»&c You are no longer live."
   rec-on: "&4&lREC&r &7»&a You are now recording."
   rec-off: "&4&lREC&r &7»&c You are no longer recording."
+
+permissions:
+  enabled: true
+
+  disabled-while:
+    - live
+    - recording
+
+  disabled-permissions:
+    - staffchat.see
+    - staffchat.use
